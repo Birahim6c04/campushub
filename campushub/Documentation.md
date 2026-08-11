@@ -86,4 +86,4 @@ Le rôle est renvoyé dans `AuthResponse.role` et détermine les endpoints acces
 
 - **Claim du rôle** : `role` (valeurs possibles : `"ADMIN"`, `"ETUDIANT"`)
 - **Durée de validité** : 24 heures
-- **Token expiré ou invalide** : la requête est traitée comme non authentifiée → `403 Forbidden` (pas 401) sur les routes protégées. Le frontend doit gérer le `403` (pas seulement le `401`) pour détecter une session expirée et rediriger vers `/login`.
+- **Token expiré ou invalide** : la requête est traitée comme non authentifiée → `401 Unauthorized` (pas 403) sur les routes protégées. Le frontend doit gérer le `401` pour détecter une session expirée et rediriger vers `/login`. Le `403 Forbidden` correspond à un cas différent : token valide mais rôle insuffisant pour l'action demandée.
